@@ -1,3 +1,4 @@
+import { BOC } from "../../lib/bocRates";
 import Head from "next/head";
 import Link from "next/link";
 import { PROVINCES } from "../../lib/mortgageData";
@@ -19,7 +20,7 @@ export default function MortgageRatesIndex() {
         </nav>
         <div style={{maxWidth:1060,margin:"0 auto",padding:"28px 16px"}}>
           <h1 style={{fontSize:"clamp(22px,4vw,36px)",fontWeight:800,color:"#0d2240",marginBottom:8}}>Mortgage Rates Across Canada — 2026</h1>
-          <p style={{fontSize:14,color:"#64748b",marginBottom:24,lineHeight:1.7}}>Compare current fixed and variable mortgage rates, average home prices, and first-time buyer programs in every Canadian province. Bank of Canada rate: <strong>2.50%</strong> · Prime Rate: <strong>4.70%</strong></p>
+          <p style={{fontSize:14,color:"#64748b",marginBottom:24,lineHeight:1.7}}>Compare current fixed and variable mortgage rates, average home prices, and first-time buyer programs in every Canadian province. Bank of Canada rate: <strong>{BOC.overnight}%</strong> · Prime Rate: <strong>{BOC.prime}%</strong></p>
           <div style={{background:"#fff7ed",border:"1px solid #fed7aa",borderRadius:10,padding:"12px 16px",marginBottom:24,fontSize:12,color:"#92400e"}}>
             ⚠️ Rates are estimates for informational purposes only. Canada Mortgage Rates is not a licensed mortgage broker. Always verify with lenders directly.
           </div>
@@ -51,7 +52,7 @@ export default function MortgageRatesIndex() {
           </div>
           <div style={{marginTop:32,background:"#fff",borderRadius:12,padding:20,border:"1px solid #e2e8f0"}}>
             <h2 style={{fontSize:18,fontWeight:800,color:"#0d2240",marginBottom:12}}>About Canadian Mortgage Rates in 2026</h2>
-            <p style={{fontSize:13,color:"#64748b",lineHeight:1.8,marginBottom:10}}>The Bank of Canada raised its overnight rate to 2.50% on October 28, 2026, and big-bank Prime Rate is now 4.70%. Variable rates are around 3.30–3.80%, while 5-year fixed rates range from 4.80–5.20%.</p>
+            <p style={{fontSize:13,color:"#64748b",lineHeight:1.8,marginBottom:10}}>The Bank of Canada has raised its overnight rate twice since October 2026, to {BOC.overnight}%, and big-bank Prime Rate is now {BOC.prime}%. Variable rates are around 3.30–3.80%, while 5-year fixed rates range from 4.80–5.20%.</p>
             <p style={{fontSize:13,color:"#64748b",lineHeight:1.8,marginBottom:10}}>Credit unions often offer rates 0.25–0.50% below the major banks. Using a mortgage broker gives you access to 30+ lenders at once — free to use.</p>
             <p style={{fontSize:13,color:"#64748b",lineHeight:1.8}}>All buyers must pass Canada's mortgage stress test, qualifying at rate + 2% or 5.25%. First-time buyers can use FHSA ($40K) and RRSP HBP ($60K) to maximize down payment.</p>
           </div>

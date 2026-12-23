@@ -1,3 +1,4 @@
+import { BOC } from "../../../lib/bocRates";
 import { GetStaticPaths, GetStaticProps } from "next";
 import Head from "next/head";
 import Link from "next/link";
@@ -40,13 +41,13 @@ export default function CityPage({ code, prov, city }: { code: string; prov: any
     {q:`What is the best mortgage rate in ${city.name} right now?`,a:`Current 5-year fixed rates in ${city.name} start around ${prov.fixedRate}, while variable rates start around ${prov.variableRate}. Credit unions in ${prov.name} often offer rates 0.25–0.50% below major banks.`},
     {q:`How much income do I need to buy a home in ${city.name}?`,a:`To afford a $${city.avgPrice.toLocaleString()} home in ${city.name} with 10% down at ${prov.fixedRate}, you would need approximately $${Math.round(monthlyFixed/0.39*12).toLocaleString()}/year gross income to meet the GDS ratio of 39%.`},
     {q:`What is the minimum down payment for a home in ${city.name}?`,a:`For a $${city.avgPrice.toLocaleString()} home, the minimum down payment is ${city.avgPrice < 500000 ? "5% ($"+down5.toLocaleString()+")" : city.avgPrice < 1000000 ? "5% on first $500K + 10% on remainder" : "20%"}. With 5% down, CMHC insurance of $${cmhc5.toLocaleString()} is added to your mortgage.`},
-    {q:`Should I get a fixed or variable mortgage in ${city.name}?`,a:`The Bank of Canada raised its overnight rate to 2.50% on October 28, 2026. Variable payments rise if prime rises, while fixed rates give payment certainty. Compare current offers (variable ${prov.variableRate}, 5-year fixed ${prov.fixedRate}) and consult a mortgage broker for your specific situation.`},
+    {q:`Should I get a fixed or variable mortgage in ${city.name}?`,a:`The Bank of Canada raised its overnight rate on October 28 and December 9, 2026, to ${BOC.overnight}%. Variable payments rise if prime rises, while fixed rates give payment certainty. Compare current offers (variable ${prov.variableRate}, 5-year fixed ${prov.fixedRate}) and consult a mortgage broker for your specific situation.`},
   ];
 
   return (
     <>
       <Head>
-        <title>{city.name} Mortgage Rates {new Date().getFullYear()} — {prov.name} | Canada Mortgage Rates</title>
+        <title>{`${city.name} Mortgage Rates ${new Date().getFullYear()} — ${prov.name} | Canada Mortgage Rates`}</title>
         <meta name="description" content={`Mortgage rates in ${city.name}, ${prov.name} — 5-yr fixed from ${prov.fixedRate}, variable from ${prov.variableRate}. Avg home $${city.avgPrice.toLocaleString()}. Free calculator & first-time buyer programs.`} />
         <link rel="canonical" href={`https://www.canadamortgagerates.net/mortgage-rates/${prov.slug}/${city.slug}`} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({

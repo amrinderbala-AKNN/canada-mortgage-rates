@@ -1,3 +1,4 @@
+import { BOC } from "../lib/bocRates";
 import Head from "next/head";
 import Link from "next/link";
 import { useState } from "react";
@@ -6,9 +7,9 @@ const FAQS = [
   {
     category: "Current Rates",
     questions: [
-      {q:"What is the current mortgage rate in Canada?",a:"Rates change often, so check the Rates tab for current offers. As one reference point, Assiniboine Credit Union's posted 5-year fixed closed rate was 4.49% on November 10, 2026. The Bank of Canada's overnight rate is 2.50% with Prime Rate at 4.70%."},
-      {q:"What is the Bank of Canada rate today?",a:"The Bank of Canada overnight rate is currently 2.50%, after a 0.25-point increase on October 28, 2026, its first hike in three years. The big-bank Prime Rate is 4.70% and the Bank Rate is 2.75%. The next BoC announcement is December 9, 2026."},
-      {q:"Are mortgage rates going down in Canada in 2026?",a:"The Bank of Canada held at 2.25% through September 2026, then raised its rate to 2.50% on October 28, 2026. Where rates go next depends on inflation, trade and energy prices, and forecasts are uncertain — always consult a licensed mortgage professional."},
+      {q:"What is the current mortgage rate in Canada?",a:"Rates change often, so check the Rates tab for current offers. As one reference point, Assiniboine Credit Union's posted 5-year fixed closed rate was 4.49% on November 10, 2026. The Bank of Canada's overnight rate is "+BOC.overnight+"% with Prime Rate at "+BOC.prime+"%."},
+      {q:"What is the Bank of Canada rate today?",a:"The Bank of Canada overnight rate is currently "+BOC.overnight+"%, after 0.25-point increases on October 28 and December 9, 2026. The big-bank Prime Rate is "+BOC.prime+"% and the Bank Rate is "+BOC.bankRate+"%. The next BoC announcement is "+BOC.nextDecision+"."},
+      {q:"Are mortgage rates going down in Canada in 2026?",a:"The Bank of Canada held at 2.25% through September 2026, then raised its rate on October 28 and again on December 9, 2026, to "+BOC.overnight+"%. Where rates go next depends on inflation, trade and energy prices, and forecasts are uncertain — always consult a licensed mortgage professional."},
       {q:"What is the best mortgage rate in Canada right now?",a:"The best rates are typically found through mortgage brokers who compare 30+ lenders, or through credit unions which often offer 0.25–0.50% below major bank rates. Use our Rate Finder tool for a personalized estimate based on your profile."},
     ]
   },

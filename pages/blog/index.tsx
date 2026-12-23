@@ -1,8 +1,11 @@
+import { MB_POSTS } from "../../data/manitobaPosts";
+const MB_LIST = Object.entries(MB_POSTS).map(([slug, p]) => ({ slug, title: p.title, desc: p.desc, category: p.category, date: p.date, readTime: p.readTime }));
 import Head from "next/head";
 import Link from "next/link";
 
 const POSTS = [
-  {slug:"best-mortgage-rates-canada-2026",title:"Best Mortgage Rates in Canada — June 2026",desc:"Snapshot from June 2026, before the Bank of Canada raised its rate to 2.50% on October 28. Here's what that means for fixed and variable mortgage rates across Canada.",category:"Rates",date:"June 28, 2026",readTime:"5 min read"},
+  {slug:"best-mortgage-rates-canada-2026",title:"Best Mortgage Rates in Canada — June 2026",desc:"Snapshot from June 2026, before the Bank of Canada's rate hikes of October 28 and December 9. Here's what that means for fixed and variable mortgage rates across Canada.",category:"Rates",date:"June 28, 2026",readTime:"5 min read"},
+  ...MB_LIST,
   {slug:"how-to-pass-mortgage-stress-test-canada",title:"How to Pass Canada's Mortgage Stress Test in 2026",desc:"The stress test requires you to qualify at your rate + 2% or 5.25%. Here's exactly how it works, what it means for your buying power, and 5 ways to qualify for more.",category:"Qualifying",date:"June 25, 2026",readTime:"6 min read"},
   {slug:"fhsa-rrsp-home-buyers-plan-guide",title:"FHSA + RRSP Home Buyers' Plan: The Complete Guide",desc:"First-time buyers can combine the FHSA ($40K) and RRSP Home Buyers' Plan ($60K) to access up to $200K tax-free per couple. Here's how to stack both programs.",category:"First-Time Buyers",date:"June 22, 2026",readTime:"7 min read"},
   {slug:"fixed-vs-variable-mortgage-2026",title:"Fixed vs Variable Mortgage in 2026 — Which Should You Choose?",desc:"With variable rates around 3.35% and 5-year fixed at 4.89%, the spread is significant. We break down the pros, cons, and who should choose each.",category:"Rates",date:"June 20, 2026",readTime:"5 min read"},
@@ -26,7 +29,7 @@ const POSTS = [
   {slug:"mortgage-rates-winnipeg-2026",title:"Mortgage Rates Winnipeg 2026 — Best Fixed & Variable Rates",desc:"Compare rates in Winnipeg MB. Average home $380K. Local credit unions and first-time buyer programs.",category:"Rates",date:"June 18, 2026",readTime:"5 min read"},
   {slug:"mortgage-rates-toronto-2026",title:"Mortgage Rates Toronto 2026 — Best Fixed & Variable Rates",desc:"Best mortgage rates in Toronto. Average $1.1M. Income needed, LTT, and affordability tips.",category:"Rates",date:"June 17, 2026",readTime:"6 min read"},
   {slug:"mortgage-rates-calgary-2026",title:"Mortgage Rates Calgary 2026 — Best Fixed & Variable Rates",desc:"Best rates in Calgary. Average $620K up 7.2%. No LTT. ATB Financial and Servus CU.",category:"Rates",date:"June 16, 2026",readTime:"5 min read"},
-  {slug:"bank-of-canada-rate-history-canada",title:"Bank of Canada Rate History — How Rates Changed (2019–2026)",desc:"Complete BoC rate timeline. COVID lows, 2023 peak at 5%, cutting cycle, now 2.50% after the October 2026 hike.",category:"Rates",date:"June 15, 2026",readTime:"7 min read"},
+  {slug:"bank-of-canada-rate-history-canada",title:"Bank of Canada Rate History — How Rates Changed (2019–2026)",desc:"Complete BoC rate timeline. COVID lows, 2023 peak at 5%, cutting cycle, now higher after hikes on October 28 and December 9, 2026.",category:"Rates",date:"June 15, 2026",readTime:"7 min read"},
   {slug:"land-transfer-tax-canada",title:"Land Transfer Tax in Canada 2026 — Every Province Explained",desc:"LTT rates in every province, first-time buyer exemptions, and how to minimize closing costs.",category:"First-Time Buyers",date:"June 14, 2026",readTime:"6 min read"},
   {slug:"closed-vs-open-mortgage-canada",title:"Closed vs Open Mortgage in Canada — Which Should You Choose?",desc:"Closed has lower rates but penalties. Open has no penalties but much higher rates.",category:"Tips",date:"June 13, 2026",readTime:"5 min read"},
   {slug:"mortgage-rates-vancouver-2026",title:"Mortgage Rates Vancouver 2026 — Can You Still Afford to Buy?",desc:"Vancouver average $1.25M. Income needed, PTT, and smarter affordable alternatives.",category:"Rates",date:"June 12, 2026",readTime:"6 min read"},

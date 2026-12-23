@@ -1,3 +1,4 @@
+import { BOC } from "../../lib/bocRates";
 import { GetStaticPaths, GetStaticProps } from "next";
 import Head from "next/head";
 import Link from "next/link";
@@ -56,7 +57,7 @@ export default function ProvincePage({ code, prov }: { code: string; prov: any }
           <div style={{background:"#fff",borderRadius:12,boxShadow:"0 2px 12px rgba(0,0,0,0.07)",overflow:"hidden",marginBottom:20}}>
             <div style={{background:"linear-gradient(135deg,#0d2240,#1a3a5c)",padding:"14px 18px"}}>
               <h2 style={{color:"#fff",fontSize:16,fontWeight:800,margin:0}}>Current Mortgage Rates — {prov.name} {new Date().getFullYear()}</h2>
-              <div style={{color:"rgba(255,255,255,0.6)",fontSize:11,marginTop:3}}>BoC Rate: 2.50% · Prime: 4.70% · Estimates only — verify with lenders</div>
+              <div style={{color:"rgba(255,255,255,0.6)",fontSize:11,marginTop:3}}>BoC Rate: {BOC.overnight}% · Prime: {BOC.prime}% · Estimates only — verify with lenders</div>
             </div>
             <div style={{overflowX:"auto"}}>
               <table style={{width:"100%",borderCollapse:"collapse"}}>
