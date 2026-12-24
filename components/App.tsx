@@ -472,7 +472,7 @@ function BocTicker({onRateAlert}:{onRateAlert:()=>void}){
     {label:"Prime Rate",value:boc.prime+"%",change:"up"},
     {label:"Bank Rate",value:boc.bankRate+"%",change:"up"},
     {label:"CAD/USD",value:boc.cadUsd?"~"+boc.cadUsd:"—",change:"hold"},
-    {label:"Inflation (as of Apr 2026)",value:"2.8%",change:"up"},
+    {label:"Inflation (CPI, YoY)",value:((boc as any).inflation&&(boc as any).inflation!=="n/a"?(boc as any).inflation+"%":"—"),change:"up"},
     {label:"Last Decision",value:fmtBocDate(last),change:"hold"},
     {label:"Next Announcement",value:fmtBocDate(next),change:"hold"},
     {label:"GDP Growth (2026 fcst)",value:"1.2%",change:"down"},
@@ -502,7 +502,7 @@ function BocBanner(){
           <div><div style={{fontSize:12,fontWeight:700,color:s.navy}}>🏦 Bank of Canada Rate{boc.asOf?" — as of "+fmtBocDate(boc.asOf):""}</div><div style={{fontSize:10,color:s.muted}}>Current overnight rate: {boc.overnight}%. Next scheduled announcement: {fmtBocDate(next)}.</div></div>
         </div>
         <div style={{display:"flex",gap:14,flexWrap:"wrap"}}>
-          {([["Overnight Rate",boc.overnight+"%"],["Prime Rate",boc.prime+"%"],["Next",fmtBocDate(next)],["Inflation","2.8%"]] as [string,string][]).map(([l,v])=><div key={l} style={{textAlign:"center"}}><div style={{fontSize:9,color:s.muted,fontWeight:700,textTransform:"uppercase",letterSpacing:"0.4px"}}>{l}</div><div style={{fontSize:15,fontWeight:800,color:s.navy}}>{v}</div></div>)}
+          {([["Overnight Rate",boc.overnight+"%"],["Prime Rate",boc.prime+"%"],["Next",fmtBocDate(next)],["Inflation",((boc as any).inflation&&(boc as any).inflation!=="n/a"?(boc as any).inflation+"%":"—")]] as [string,string][]).map(([l,v])=><div key={l} style={{textAlign:"center"}}><div style={{fontSize:9,color:s.muted,fontWeight:700,textTransform:"uppercase",letterSpacing:"0.4px"}}>{l}</div><div style={{fontSize:15,fontWeight:800,color:s.navy}}>{v}</div></div>)}
         </div>
         <button onClick={()=>setShow(false)} style={{background:"none",border:"none",color:s.muted,fontSize:16,cursor:"pointer",padding:"0 4px"}}>✕</button>
       </div>
