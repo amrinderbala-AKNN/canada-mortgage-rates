@@ -23,7 +23,7 @@ export default function ProvincePage({ code, prov }: { code: string; prov: any }
   return (
     <>
       <Head>
-        <title>Mortgage Rates {prov.name} 2026 — Best Fixed & Variable Rates</title>
+        <title>{`Mortgage Rates ${prov.name} 2026 — Best Fixed & Variable Rates`}</title>
         <meta name="description" content={`Compare the best mortgage rates in ${prov.name} for 2026. Current 5-year fixed: ${prov.fixedRate}. Variable: ${prov.variableRate}. Find rates from banks and credit unions across ${prov.cities.map((c:any)=>c.name).slice(0,4).join(", ")} and more.`} />
         <link rel="canonical" href={`https://www.canadamortgagerates.net/mortgage-rates/${prov.slug}`} />
       </Head>

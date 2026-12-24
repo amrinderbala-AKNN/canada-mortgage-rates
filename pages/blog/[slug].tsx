@@ -1300,7 +1300,7 @@ export default function BlogPost({ slug, post }: { slug: string; post: any }) {
   return (
     <>
       <Head>
-        <title>{post.title} | Canada Mortgage Rates</title>
+        <title>{`${post.title} | Canada Mortgage Rates`}</title>
         <meta name="description" content={post.desc} />
         <link rel="canonical" href={`https://www.canadamortgagerates.net/blog/${slug}`} />
       </Head>

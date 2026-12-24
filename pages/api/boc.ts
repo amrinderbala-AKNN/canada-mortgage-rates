@@ -55,18 +55,11 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   // Derived: prime = overnight + 2.20; Bank Rate = overnight + 0.25
   const prime = (parseFloat(overnight) + 2.2).toFixed(2);
   const bankRate = (parseFloat(overnight) + 0.25).toFixed(2);
-  // Rough estimates only (not lender quotes)
-  const primeNum = parseFloat(prime);
-  const variable = (primeNum - 1.10).toFixed(2);
-  const fixed5yr = (primeNum + 0.44).toFixed(2);
-  const fixed3yr = (primeNum + 0.24).toFixed(2);
-  const fixed1yr = (primeNum + 0.04).toFixed(2);
 
   const data = {
     overnight, prime, bankRate, cadusd, inflation, live,
     asOf: new Date().toISOString().slice(0, 10),
     lastDecision: last, nextAnnouncement: next,
-    variable, fixed5yr, fixed3yr, fixed1yr,
     items: [
       { label: "Overnight Rate", value: overnight + "%", change: "up" },
       { label: "Prime Rate", value: prime + "%", change: "up" },
