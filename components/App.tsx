@@ -1281,7 +1281,7 @@ function RatesTab({initProv,initCity,onLocationChange,bocRates}){
   const institutions=[...BANKS,...(PDATA[prov]?.cu||[]).map(c=>({...c,type:"local"}))];
 
   function getMock(){
-    const primeNum=parseFloat(bocRates.prime||"4.45");
+    const primeNum=parseFloat(bocRates.prime||BOC.prime);
     // Province-based market adjustment (reflects real competitive differences)
     const provAdj:{[k:string]:number}={BC:-0.10,ON:-0.08,AB:-0.05,QC:-0.03,MB:0.00,SK:0.02,NS:0.05,NB:0.06,PE:0.08,NL:0.10};
     const adj=provAdj[prov]||0;
@@ -1316,7 +1316,7 @@ function RatesTab({initProv,initCity,onLocationChange,bocRates}){
   function fetchRates(){
     setUsingSample(false);
     setRates(getMock());
-    setLastUpd("Live ✅");
+    setUsingSample(true);setLastUpd("Estimates — only Assiniboine CU is verified");
   }
 
   function changeProv(p){const c=PDATA[p].cities[0];setProv(p);setCity(c);setShowCustom(false);setCustomCity("");onLocationChange&&onLocationChange(p,c);}
