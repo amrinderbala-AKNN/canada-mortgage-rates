@@ -14,7 +14,7 @@ export type MbPost = {
 
 const DATE = "November 13, 2026";
 const BOC =
-  "The Bank of Canada raised its overnight rate target by 0.25 percentage points to 2.50% on October 28, 2026.";
+  "The Bank of Canada raised its overnight rate target by 0.25 percentage points on October 28, 2026 (to 2.50%) and by another 0.25 points on December 9, 2026, to 2.75%.";
 
 /* ---------- calculation helpers (Canadian fixed-rate convention: semi-annual compounding) ---------- */
 const money = (n: number) => "$" + Math.round(n).toLocaleString("en-CA");
@@ -68,7 +68,7 @@ const TITLES: { [k: string]: string } = {
   "manitoba-land-transfer-tax-2026": "Manitoba Land Transfer Tax: Rates and Worked Examples",
   "first-time-home-buyer-programs-manitoba-2026": "First-Time Home Buyer Programs in Manitoba: What Actually Applies",
   "mortgage-stress-test-manitoba-2026": "The Mortgage Stress Test in 2026: What You Must Qualify At",
-  "fixed-vs-variable-mortgage-manitoba-2026": "Fixed vs Variable After the October 2026 Rate Hike",
+  "fixed-vs-variable-mortgage-manitoba-2026": "Fixed vs Variable After the 2026 Rate Hikes",
   "mortgage-penalty-break-early-manitoba-2026": "Breaking a Mortgage Early: How Penalties Work, With Examples",
   "manitoba-credit-union-mergers-mortgage-members-2026": "Manitoba Credit Union Mergers: What They Mean for Mortgage Holders",
   "mortgage-rates-winnipeg-2026": "Mortgage Rates in Winnipeg 2026",
@@ -437,14 +437,14 @@ ${note("Illustrative contract rates. Semi-annual compounding. Qualification also
 const fvLoan = 350000;
 const fvRates = [4.15, 4.4, 4.65, 4.9, 5.15];
 const p8: MbPost = {
-  title: "Fixed vs Variable After the October 2026 Rate Hike (Manitoba Guide)",
-  desc: "The Bank of Canada raised its rate to 2.50% on October 28, 2026. See what that means for fixed vs variable mortgages with a worked payment example for Manitoba borrowers.",
+  title: "Fixed vs Variable After the 2026 Rate Hikes (Manitoba Guide)",
+  desc: "The Bank of Canada raised its rate on October 28 and December 9, 2026, to 2.75%. See what that means for fixed vs variable mortgages with a worked payment example for Manitoba borrowers.",
   category: "Rates",
   date: DATE,
   readTime: "6 min read",
   content: wrap(
     `<h2>What changed</h2>
-<p>${BOC} That ended a hold at 2.25%. Variable-rate mortgages are priced off lender prime, which moves with the Bank of Canada's policy rate, so variable holders feel changes first. Fixed rates track bond yields and are priced when you sign.</p>
+<p>${BOC} The first hike ended a hold at 2.25%. Variable-rate mortgages are priced off lender prime, which moves with the Bank of Canada's policy rate, so variable holders feel changes first. Fixed rates track bond yields and are priced when you sign.</p>
 
 <h2>Two kinds of variable</h2>
 <ul>
