@@ -22,7 +22,7 @@ const PDATA={
   MB:{name:"Manitoba",cities:["Winnipeg","Brandon","Steinbach","Portage la Prairie","Thompson","Winkler","Selkirk","Morden","Morris","Dauphin","Flin Flon","The Pas","Virden","Altona","Carman"],cu:[
     {name:"Assiniboine Credit Union",url:"https://www.acu.ca/tools-and-resources/lending-application?hsCtaAttrib=189007007654",ratesUrl:"https://www.acu.ca/rates",verified:true},
     {name:"Steinbach Credit Union",url:"https://www.steinbachcu.com"},
-    {name:"Westoba Credit Union",url:"https://www.westoba.com"},
+    
     {name:"Cambrian Credit Union",url:"https://www.cambrian.mb.ca"},
     {name:"Access Credit Union",url:"https://www.accesscu.ca"},
     {name:"Valley Credit Union",url:"https://www.valleycu.ca"},
@@ -932,7 +932,7 @@ function NavBar({active,setActive,isMobile}:{active:string,setActive:(t:string)=
           <div style={{display:"flex",gap:2,flexWrap:"wrap",justifyContent:"center"}}>
           {[
             {group:"Home",tabs:["Home"],icon:"🍁",single:true},
-            {group:"Rates",tabs:["Rates","News"],icon:"📊",badge:"LIVE",badgeColor:"#4ade80",badgeText:"#14532d"},
+            {group:"Rates",tabs:["Rates","News"],icon:"📊",badge:"EST",badgeColor:"#4ade80",badgeText:"#14532d"},
             {group:"Calculators",tabs:["Calculators","Property Tax","Insurance","Rate Finder"],icon:"🧮"},
             {group:"Buyers",tabs:["First-Time Buyers"],icon:"🏡",single:true},
             {group:"Listings",tabs:["Listings"],icon:"🏘️",single:true},
@@ -1455,8 +1455,8 @@ function RatesTab({initProv,initCity,onLocationChange,bocRates}){
           <div style={{flex:1,minWidth:0}}>
           <div style={{display:"flex",alignItems:"center",gap:10,margin:"0 0 6px",padding:"9px 14px",background:"linear-gradient(135deg,#f0fdf4,#dcfce7)",border:`1px solid #bbf7d0`,borderRadius:10}}>
             <span style={{fontSize:18}}>ℹ️</span>
-            <div style={{flex:1}}><div style={{fontSize:12,color:"#15803d",fontWeight:700}}>Sorted lowest to highest — compiled from public lender rates</div><div style={{fontSize:11,color:"#16a34a"}}>{term} {type} · Best: <b>{minR?.toFixed(2)}%</b>{city?` in ${city}`:""} · Confirm the exact rate with the lender before applying</div></div>
-            <div style={{fontSize:10,color:"#15803d",fontWeight:600,flexShrink:0,textAlign:"right"}}>🕐 Last updated<br/>{TODAY}</div>
+            <div style={{flex:1}}><div style={{fontSize:12,color:"#15803d",fontWeight:700}}>Sorted lowest to highest — estimates, except Assiniboine CU (verified Nov 10, 2026)</div><div style={{fontSize:11,color:"#16a34a"}}>{term} {type} · Best: <b>{minR?.toFixed(2)}%</b>{city?` in ${city}`:""} · Confirm the exact rate with the lender before applying</div></div>
+            <div style={{fontSize:10,color:"#15803d",fontWeight:600,flexShrink:0,textAlign:"right"}}>🕐 ACU verified<br/>Nov 10, 2026</div>
           </div>
           <div style={{background:s.white,borderRadius:14,boxShadow:"0 4px 20px rgba(0,0,0,0.08)",overflow:"hidden",marginTop:6}}>
         <table style={{width:"100%",borderCollapse:"collapse"}}>
@@ -1495,7 +1495,7 @@ function RatesTab({initProv,initCity,onLocationChange,bocRates}){
       )}
       <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",padding:"8px 4px",flexWrap:"wrap",gap:6}}>
         <div style={{fontSize:10,color:s.muted}}>{prov==="MB"?<>⚠️ Rates are estimates except <span style={{color:"#1e40af",fontWeight:600}}>Assiniboine Credit Union</span> whose rates are sourced directly from acu.ca and verified. Always confirm the exact rate with your lender before making any financial decision. Canada Mortgage Rates is not a licensed mortgage broker.</>:<>⚠️ Rates shown are estimates based on the live Bank of Canada prime rate and typical lender spreads. Always verify the exact rate directly with the lender before making any financial decision. Canada Mortgage Rates is not a licensed mortgage broker.</> }</div>
-        <div style={{fontSize:10,color:s.muted,fontWeight:600}}>🕐 Last updated: {TODAY}</div>
+        <div style={{fontSize:10,color:s.muted,fontWeight:600}}>🕐 Only ACU rates are verified (Nov 10, 2026) — all other rates are estimates</div>
       </div>
 
       </>}
